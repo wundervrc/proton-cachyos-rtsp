@@ -105,7 +105,7 @@ steam steam://unlockh264/
 
 ## Launch options / flags
 
-**This build adds exactly one flag of its own.** Everything else comes from CachyOS and
+**This build adds two flags of its own.** Everything else comes from CachyOS and
 from the projects they bundle.
 
 ### Added here
@@ -113,6 +113,7 @@ from the projects they bundle.
 | Flag | Default | What it does |
 |---|---|---|
 | `PROTON_MEDIA_COMPRESSED_STREAMS=1` | off | Restores CachyOS's *compressed-first* media source. By default this build always hands decoded streams to the game, which is what the RTSP patchset expects. **Leave this off for VRChat** — with it on, YouTube playback is noticeably blurry; on the default it is crystal clear (tested both ways, twice each). It exists only as a diagnostic if some non-VRChat title has video trouble. |
+| `PROTON_MEDIA_FIX_YV12=1` | off | Restores CachyOS's I420/YV12 chroma alignment fix. Off by default because it made colours smear horizontally on some HLS streams, worst in dark scenes (reds and greens stretching, most visible in dark ones). Proton-RTSP never applies it, and plays the same streams cleanly. Diagnostic only. |
 
 ### Everything else
 
