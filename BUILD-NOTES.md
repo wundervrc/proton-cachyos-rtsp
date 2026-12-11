@@ -27,11 +27,14 @@ on top as normal commits. `.gitmodules` in the superproject points `wine` at the
 **wine-cachyos-rtsp** fork, so a fresh `git clone --recurse-submodules` of the superproject
 gets the RTSP wine, not CachyOS's stock wine.
 
-To rebuild from scratch on another machine:
+To rebuild from scratch on another machine, clone the current release tag (see
+[Releases -2 and -3](#releases--2-and--3)) so the `wine` pin matches that release.
+`cachyos-rtsp-built-20260902` is the release-1 state and pins older wine.
 
 ```bash
-git clone --recurse-submodules https://github.com/wundervrc/proton-cachyos-rtsp.git
-cd proton-cachyos-rtsp && git checkout cachyos-rtsp-built-20260902
+git clone --recursive --branch proton-cachyos-rtsp-11.0-20260703-3 \
+    https://github.com/wundervrc/proton-cachyos-rtsp.git
+cd proton-cachyos-rtsp
 mkdir ../build && cd ../build
 ../proton-cachyos-rtsp/configure.sh --container-engine=podman --enable-ccache \
     --build-name=proton-cachyos-rtsp
@@ -170,13 +173,13 @@ SpookySkeletons/proton-rtsp):
 
 ## Releases -2 and -3
 
-Both are superproject commits that only move the `wine` pin.
+Both only move the `wine` pin. The -3 tag points at a README commit on top of the pin move.
 
 | release tag | superproject | wine pin | change |
 |---|---|---|---|
 | `proton-cachyos-rtsp-11.0-20260703-1` | `54ec663e` | `b9eeaf79` | original merge (lightweight tag; no wine tag) |
 | `proton-cachyos-rtsp-11.0-20260703-2` | `c3edee75` | `77a37dc8` | wine updated to `proton-rtsp-11.0-20260609-4` |
-| `proton-cachyos-rtsp-11.0-20260703-3` | `879fa3a6` (README: `59f0311a`) | `9868c0fd` | I420/YV12 alignment fix made opt-in |
+| `proton-cachyos-rtsp-11.0-20260703-3` | `59f0311a` (wine pin moved in `879fa3a6`) | `9868c0fd` | I420/YV12 alignment fix made opt-in |
 
 - **-2** (`77a37dc8`): picks up the extra commit (Reyka Matthies) in
   SpookySkeletons' `proton-rtsp-11.0-20260609-4`. The wine branch is now 73
