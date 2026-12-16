@@ -32,7 +32,7 @@ To rebuild from scratch on another machine, clone the current release tag (see
 `cachyos-rtsp-built-20260902` is the release-1 state and pins older wine.
 
 ```bash
-git clone --recursive --branch proton-cachyos-rtsp-11.0-20260703-3 \
+git clone --recursive --branch proton-cachyos-rtsp-11.0-20261015-1 \
     https://github.com/wundervrc/proton-cachyos-rtsp.git
 cd proton-cachyos-rtsp
 mkdir ../build && cd ../build
@@ -180,6 +180,7 @@ Both only move the `wine` pin. The -3 tag points at a README commit on top of th
 | `proton-cachyos-rtsp-11.0-20260703-1` | `54ec663e` | `b9eeaf79` | original merge (lightweight tag; no wine tag) |
 | `proton-cachyos-rtsp-11.0-20260703-2` | `c3edee75` | `77a37dc8` | wine updated to `proton-rtsp-11.0-20260609-4` |
 | `proton-cachyos-rtsp-11.0-20260703-3` | `59f0311a` (wine pin moved in `879fa3a6`) | `9868c0fd` | I420/YV12 alignment fix made opt-in |
+| `proton-cachyos-rtsp-11.0-20261015-1` | HEAD (wine pin moved in `685f26d4`) | `26464414` | rebased onto `cachyos-11.0-20261015-slr`; `PROTON_MEDIA_COMPRESSED_STREAMS` retired |
 
 - **-2** (`77a37dc8`): picks up the extra commit (Reyka Matthies) in
   SpookySkeletons' `proton-rtsp-11.0-20260609-4`. The wine branch is now 73
@@ -191,10 +192,15 @@ Both only move the `wine` pin. The -3 tag points at a README commit on top of th
   smeared horizontally on some HLS streams in VRChat. With it off, `fix_align` falls back
   to `fix_nv12` alone; the NV12 fix is untouched.
 
-**Both media defaults (decoded streams and no I420/YV12 fix) apply to every game**, not
-only VRChat; neither checks `SteamGameId`. CachyOS presumably added both for some titles,
-so non-VRChat games may regress. Only VRChat has been tested. The README documents this
-and the two flags that restore CachyOS's behaviour.
+- **11.0-20261015-1** (`26464414`): rebased `rtsp-merge` onto `cachyos-11.0-20261015-slr`
+  (`cd14106e4fc`). CachyOS dropped `b18ed3f9440` (the compressed-first media source
+  retry patch) and returned to stock decoded streams (`wg_parser_create(FALSE, FALSE)`),
+  so our old `PROTON_MEDIA_COMPRESSED_STREAMS` commit was skipped as obsolete. The wine
+  branch now carries 74 commits on top of CachyOS (73 RTSP + `PROTON_MEDIA_FIX_YV12`).
+
+In `11.0-20261015-1` onward, **the remaining non-stock media default (no I420/YV12 fix)
+applies to every game**, not only VRChat; it does not check `SteamGameId`. Only VRChat
+has been tested. The README documents this and `PROTON_MEDIA_FIX_YV12=1`.
 
 ## Verification done (static review, pre-build)
 

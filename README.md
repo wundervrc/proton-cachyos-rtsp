@@ -57,17 +57,17 @@ Compared to stock `proton-cachyos`, three things:
 1. The **`rtsp`, `rtp` and `rtpmanager`** GStreamer plugins are enabled
    (`Makefile.in`), matching what Proton-RTSP ships.
 2. The **73-commit RTSP Wine patchset** is rebased on top of CachyOS's Wine.
-3. **Two media defaults differ from stock CachyOS, for every game, not just VRChat.**
-   Decoded streams are always handed to the game (CachyOS's compressed-first media
-   source is off), and CachyOS's I420/YV12 chroma alignment fix is off. Neither change
-   checks which game is running. See [Launch options](#launch-options--flags) to restore
-   either one per game.
+3. **One media default differs from stock CachyOS, for every game, not just VRChat.**
+   CachyOS's I420/YV12 chroma alignment fix is off by default without checking which game
+   is running. (CachyOS `11.0-20261015` dropped its compressed-first media source patch
+   and returned to decoded streams upstream, so `PROTON_MEDIA_COMPRESSED_STREAMS` is
+   retired from `11.0-20261015-1` onward.) See [Launch options](#launch-options--flags)
+   to restore the I420/YV12 fix per game.
 
 The media patchset and item 3 change video behaviour for all titles. Only VRChat has
-been tested. A non-VRChat game that relied on CachyOS's compressed-first path or on its
-I420/YV12 fix could regress (for example: video corruption or failure to play). If a
-game's video breaks on this build but works on stock `proton-cachyos`, try the two flags
-below first.
+been tested. A non-VRChat game that relied on CachyOS's I420/YV12 fix could regress
+(for example: video corruption or misalignment). If a game's video breaks on this build
+but works on stock `proton-cachyos`, try the flag below first.
 
 Both trees are based on the same upstream Proton Wine
 (`experimental-bleeding-edge-11.0-20260609`), so this is a genuine rebase rather than a
@@ -120,7 +120,7 @@ steam steam://unlockh264/
 
 ## Launch options / flags
 
-**This build adds two flags of its own.** Both restore a stock CachyOS default that this
+**This build adds one flag of its own.** It restores a stock CachyOS default that this
 build turns off for every game. Everything else comes from CachyOS and from the projects
 they bundle.
 
@@ -128,7 +128,6 @@ they bundle.
 
 | Flag | Default | What it does |
 |---|---|---|
-| `PROTON_MEDIA_COMPRESSED_STREAMS=1` | off | Restores CachyOS's *compressed-first* media source. By default this build always hands decoded streams to the game, which is what the RTSP patchset expects. **Leave this off for VRChat.** With it on, YouTube playback is noticeably blurry; on the default it is crystal clear (tested both ways, twice each). Try it if a non-VRChat title has video trouble on this build. |
 | `PROTON_MEDIA_FIX_YV12=1` | off | Restores CachyOS's I420/YV12 chroma alignment fix. Off by default because it made colours smear horizontally on some HLS streams, worst in dark scenes (reds and greens stretch). Proton-RTSP never applies it and plays the same streams cleanly. Try it if a non-VRChat title shows corrupted or misaligned video on this build. |
 
 ### Everything else
